@@ -6,7 +6,7 @@
 #
 # MODELO (supuestos explícitos)
 #   - Presupuesto B = 100. n = 5 firmas (cifra cercana a la mediana de oferentes; se puede cambiar).
-#   - Costo privado c_i ~ U[kB, B], con k = 0,54 (piso de costos calibrado en el script 02).
+#   - Costo privado c_i ~ U[kB, B], con k = 0,50 (piso de costos calibrado en el script 02).
 #   - Riesgo privado p_i ~ U[0, 0,6]: probabilidad de que, una vez gana, le aprueben una adición A.
 #   - A = 20 % de B (tamaño de la adición; se hace sensibilidad con 10 % y 30 %).
 #   - Puja descendente abierta (equivale a segundo precio). Si gana con precio b, la firma espera
