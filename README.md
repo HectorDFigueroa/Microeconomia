@@ -1,39 +1,53 @@
-Proyecto final Microeconomía II (2026-II) · Grupo G-5 · M1
-Subasta de puntuación para la contratación pública (SECOP II)
+# Subasta de puntuación para la contratación pública (SECOP II)
+
+**Proyecto final · Microeconomía II (2026-II) · Universidad Nacional de Colombia · Grupo G-5 · M1 Diseño de mecanismos**
+
 Angel Gutierrez · Hector Daniel Figueroa Parra · Juan Miguel Jaramillo Garcia
-=====================================================================
 
-INSTALACIÓN (una vez)
-    pip install -r librerias.txt        (Python 3.9 o superior)
+¿Conviene adjudicar las subastas inversas al menor precio ajustado por riesgo, $b_i(1+\alpha p_i)$, en vez de al menor precio? Usamos las subastas inversas adjudicadas en Bogotá (ene-2023 a sep-2026) para calibrar el modelo y simulamos la regla propuesta.
 
-CÓMO CORRER (por favor cumplir este orden, desde esta carpeta; en Positron: File > Open Folder)
- 1. 01_descarga_y_grafica_preliminar.py
-      Descarga de datos.gov.co (requiere internet, varios minutos):
-        - SECOP II Procesos de Contratación  (p6dx-8zbt)
-        - SECOP II Contratos Electrónicos    (jbjy-vk9h)
-        - SECOP II Adiciones                 (cb9c-h8sn), solo tipo "Adicion en el valor"
-      Filtra subastas inversas adjudicadas de Bogotá (ene-2023 a sep-2026), limpia, cruza
-      y guarda datos/m1_procesos.csv, m1_contratos.csv, m1_adiciones.csv y m1_base.csv.
-      Figura: figuras/m1_descuento_y_prorroga.png (gráfica preliminar).
- 2. 02_calibracion_y_controles.py
-      Lee datos/m1_base.csv. Calibra el piso de costos k, cuenta los procesos adjudicados
-      al presupuesto, robustez por subperiodo, sobrecosto en dinero y regresiones con
-      controles de valor, categoría y año. Resultados en resultados/02_*.csv.
-      Figura: figuras/02_calibracion_y_controles.png
- 3. 03_simulacion_subasta_puntuacion.py
-      No usa datos externos. Simula la regla actual y la subasta de puntuación
-      s = b (1 + alpha p). Resultados en resultados/03_*.csv.
-      Figura: figuras/03_simulacion_alpha.png
+## Instalación (una vez)
 
-REPRODUCIBILIDAD: DOS CAMINOS
- A) Rápido, sin internet (recomendado): el repositorio trae en datos/ los CSV descargados
-    el 16-dic-2026 (m1_procesos.csv, m1_contratos.csv, m1_adiciones.csv, m1_base.csv).
-    El script 01 los lee en vez de descargar: todo corre en segundos y reproduce
-    exactamente las cifras del documento.
- B) Desde cero: borre los CSV de datos/ (y las carpetas datos/lotes_*/, si existen) y corra
-    01 -> 02 -> 03. El 01 descarga las bases de datos.gov.co por la API SODA (como el kit
-    del curso). Tarda entre 20 y 40 minutos porque el servidor público responde lento;
-    reintenta solo ante errores 503 y, si se interrumpe, al volver a correrlo retoma desde
-    el último lote guardado (datos/lotes_*/).
-    Las cifras pueden variar un poco porque SECOP II se actualiza a diario.
- - La simulación usa semilla fija (20261216).
+```bash
+pip install -r requirements.txt
+```
+
+Requiere Python 3.9 o superior. Librerías: `numpy`, `pandas`, `matplotlib`, `requests`.
+
+## Cómo correr
+
+Desde esta carpeta, en este orden (en Positron: *File > Open Folder*):
+
+```bash
+python 01_descarga_y_grafica_preliminar.py
+python 02_calibracion_y_controles.py
+python 03_simulacion_subasta_puntuacion.py
+```
+
+| Script | Qué hace | Salidas |
+|---|---|---|
+| `01_descarga_y_grafica_preliminar.py` | Descarga (o lee de `datos/`) tres bases de SECOP II, filtra subastas inversas adjudicadas de Bogotá, limpia y cruza | `datos/m1_*.csv`, `figuras/m1_descuento_y_prorroga.png` |
+| `02_calibracion_y_controles.py` | Procesos adjudicados al presupuesto, calibración del piso de costos $k$, robustez por subperiodo y regresiones con controles de valor, categoría y año | `resultados/02_*.csv`, `figuras/02_calibracion_y_controles.png` |
+| `03_simulacion_subasta_puntuacion.py` | Simula la regla actual y la subasta de puntuación para distintos $\alpha$ (semilla fija `20261216`) | `resultados/03_*.csv`, `figuras/03_simulacion_alpha.png` |
+
+## Datos
+
+Datos abiertos de Colombia Compra Eficiente en [datos.gov.co](https://www.datos.gov.co) (licencia CC BY-SA 4.0):
+
+| Base | ID | Uso |
+|---|---|---|
+| SECOP II · Procesos de Contratación | [`p6dx-8zbt`](https://www.datos.gov.co/d/p6dx-8zbt) | precio base, valor adjudicado, número de proponentes, categoría |
+| SECOP II · Contratos Electrónicos | [`jbjy-vk9h`](https://www.datos.gov.co/d/jbjy-vk9h) | valor del contrato, días adicionados (prórroga) |
+| SECOP II · Adiciones | [`cb9c-h8sn`](https://www.datos.gov.co/d/cb9c-h8sn) | novedades de tipo "Adición en el valor" |
+
+Llaves de cruce: `p6dx.id_del_portafolio = jbjy.proceso_de_compra` y `jbjy.id_contrato = cb9c.id_contrato`.
+
+## Reproducibilidad: dos caminos
+
+**A) Rápido, sin internet (recomendado).** El repositorio trae en `datos/` los CSV descargados el 16-dic-2026. El script 01 los lee en vez de descargar. Todo corre en segundos y reproduce exactamente las cifras del documento.
+
+**B) Desde cero.** Borre los CSV de `datos/` (y las carpetas `datos/lotes_*/`, si existen) y corra 01 → 02 → 03. El script 01 descarga las bases por la API SODA, como el kit del curso. Tarda **entre 20 y 40 minutos** porque el servidor público responde lento. Si recibe un error 503, reintenta solo, y si se interrumpe, retoma desde el último lote guardado. Las cifras pueden variar un poco porque SECOP II se actualiza a diario.
+
+## Uso de inteligencia artificial
+
+Se usó Claude (Anthropic) como apoyo para estructurar y depurar el código, y para revisar la redacción. El diseño, las decisiones y la interpretación son del grupo; el detalle está en la declaración de uso de IA del documento.
