@@ -29,6 +29,8 @@ python 03_simulacion_subasta_puntuacion.py
 | `01_descarga_y_grafica_preliminar.py` | Descarga (o lee de `datos/`) tres bases de SECOP II, filtra subastas inversas adjudicadas de Bogotá, limpia y cruza | `datos/m1_*.csv`, `figuras/m1_descuento_y_prorroga.png` |
 | `02_calibracion_y_controles.py` | Procesos adjudicados al presupuesto, calibración del piso de costos $k$, robustez por subperiodo y regresiones con controles de valor, categoría y año | `resultados/02_*.csv`, `figuras/02_calibracion_y_controles.png` |
 | `03_simulacion_subasta_puntuacion.py` | Simula la regla actual y la subasta de puntuación para distintos $\alpha$ (semilla fija `20261216`) | `resultados/03_*.csv`, `figuras/03_simulacion_alpha.png` |
+| `anexo/anexo_1.py` | Gráfica del descuento teórico d(n) para varios k (Anexo A) | `anexo/figuras/04_anexo_descuento_teorico.png` |
+| `anexo/anexo_2.py` | Calibración, calidad de los datos, robustez y verificación de adiciones en la API de SECOP (Anexos B a E; el paso E requiere internet) | `anexo/resultados/*.csv` |
 
 ## Datos
 
