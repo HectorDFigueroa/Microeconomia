@@ -94,7 +94,7 @@ base = tabla.iloc[0]
 print(tabla.iloc[[0, 5, 10, 20, 40, 60]].round(2).to_string(index=False))
 print(f"\nalpha* = {fila_opt['alpha']:.2f}: costo total {fila_opt['costo total']:.2f} "
       f"vs {base['costo total']:.2f} con la regla actual "
-      f"(ahorro {100 * (1 - fila_opt['costo total'] / base['costo total']):.1f} %)")
+      f"(ahorro {100 * (1 - fila_opt['costo total'] / base['costo total']):.2f} %)")
 print("Intuición: el puntaje ideal es b + p A = b (1 + p A / b), así que alpha* ≈ A / precio "
       f"= {A_BASE / base['precio']:.2f}")
 
@@ -119,7 +119,7 @@ ax[0].plot(tabla["alpha"], tabla["precio"], "--", color=GRIS, label="Precio adju
 ax0b = ax[0].twinx()
 ax0b.plot(tabla["alpha"], tabla["adicion esperada"], ":", color=OCRE, lw=2, label="Adición esperada (eje der.)")
 ax[0].axvline(fila_opt["alpha"], color=GRIS, lw=0.8)
-ax[0].annotate(f"α* = {fila_opt['alpha']:.2f}", (fila_opt["alpha"], fila_opt["costo total"]),
+ax[0].annotate(f"α* = {fila_opt['alpha']:.2f}".replace(".", ","), (fila_opt["alpha"], fila_opt["costo total"]),
                xytext=(8, 12), textcoords="offset points", fontsize=8)
 ax[0].set_xlabel("Peso del riesgo α")
 ax[0].set_ylabel("Precio y costo total (B = 100)")
