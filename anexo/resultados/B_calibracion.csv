@@ -1,0 +1,6 @@
+﻿parámetro,valor,cómo se calibra,rango
+k (piso de costos),0.5,"script 02, sin procesos adjudicados al presupuesto",0.50 a 0.73
+n (oferentes),3.0,mediana de oferentes por proceso,media 5.5
+A (% de B),35.0,mediana de la adición frente a B en contratos con adición (36.1 %),15 a 50 (rango intercuartílico)
+P_MAX,0.144,ganador con adición el 7.6 % de las veces (adiciones registradas),0.144 a 0.546
+P_MAX amplio,0.546,ganador con adición el 31.9 % (contratos que suben de valor),escenario alternativo

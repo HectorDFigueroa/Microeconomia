@@ -1,0 +1,16 @@
+﻿indicador,valor
+Procesos descargados,7339.0
+Procesos en la base final,7005.0
+Contratos en la base final,8237.0
+Descuento exactamente 0 (% de procesos),40.29
+"Descuento menor a 0,01 % (% de procesos)",50.86
+Mediana de oferentes,3.0
+Procesos con 6 o más oferentes (%),32.26
+Contratos con adición descargados,681.0
+Contratos con adición en la base final,623.0
+Contratos con adición en la base final (%),7.56
+"Sin adición registrada pero suben de valor > 0,5 % (%)",27.51
+"Contratos que suben de valor > 0,5 % (%, sobrecosto <= 200 %)",31.88
+"De los que suben, suben justo 50 % (+-0,5) (%)",34.07
+"Sobrecostos mayores a 200 % (errores, contratos)",92.0
+Varios contratos: suma / adjudicado (mediana),2.42
