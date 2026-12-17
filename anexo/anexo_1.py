@@ -1,5 +1,5 @@
 # %% [markdown]
-# # Proyecto final M1 · Script 04: anexo, descuento teórico según el piso de costos
+# # Proyecto final M1 · Anexo 1: descuento teórico según el piso de costos
 #
 # Microeconomía II · UNAL · 2026-II.
 # Grafica d(n) = (1 - k)(n - 1)/(n + 1) para varios valores de k, con su techo 1 - k.
