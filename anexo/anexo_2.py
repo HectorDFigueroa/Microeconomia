@@ -197,3 +197,53 @@ escenarios = pd.DataFrame(escenarios)
 escenarios = escenarios.round({col: (3 if col == "P_MAX" else 2) for col in escenarios.columns})
 escenarios.to_csv(RES / "D_escenarios.csv", index=False, encoding="utf-8-sig")
 print("\n(D) Escenarios (A =", A, ")\n", escenarios.to_string(index=False))
+
+# %% (B) Error de simulación del ahorro (mismas subastas para las dos reglas)
+def costo_por_subasta(c: np.ndarray, p: np.ndarray, A: float, alpha: float) -> np.ndarray:
+    b_ret = np.minimum(c - p * A, B)
+    s = b_ret * (1 + alpha * p)
+    orden = np.argsort(s, axis=1)
+    fila = np.arange(len(c))
+    pg = p[fila, orden[:, 0]]
+    return np.minimum(s[fila, orden[:, 1]] / (1 + alpha * pg), B) + pg * A
+
+
+c, p = sortear(N, P_MAX, K)
+alpha_opt = escenarios.loc[(escenarios["adiciones"] == "registradas") & (escenarios["n"] == N), "alpha*"].iloc[0]
+dif = costo_por_subasta(c, p, A, 0) - costo_por_subasta(c, p, A, alpha_opt)
+print(f"\n(B) Ahorro en alpha* = {alpha_opt:.2f}: {dif.mean():.3f} "
+      f"(error estándar {dif.std() / np.sqrt(len(dif)):.3f})")
+
+# %% (E) Medición de las adiciones: verificación en la API de SECOP (requiere internet)
+# Toma una muestra de contratos que suben de valor sin "Adicion en el valor" registrada y revisa
+# con qué tipo de novedad aparecen en la base cb9c-h8sn. Si no hay internet, se omite este paso.
+CONSULTAR_API = True
+URL_ADICIONES = "https://www.datos.gov.co/resource/cb9c-h8sn.json"
+
+sin_registro = un_contrato[(un_contrato["adicion_valor"] == 0) & (un_contrato["sobrecosto %"] > 0.5)
+                           & (un_contrato["sobrecosto %"] <= 200)]
+muestra = sin_registro.sample(40, random_state=1)["id_contrato"].tolist()   # muestra fija
+print(f"\n(E) Contratos que suben de valor sin adición registrada: {len(sin_registro):,}; muestra: {len(muestra)}")
+
+if CONSULTAR_API:
+    try:
+        import requests
+
+        lista = ",".join(f"'{x}'" for x in muestra)
+        tipos_total = pd.DataFrame(requests.get(URL_ADICIONES, params={
+            "$select": "tipo, count(*) as registros", "$group": "tipo",
+            "$order": "registros DESC"}, timeout=120).json())
+        tipos_muestra = pd.DataFrame(requests.get(URL_ADICIONES, params={
+            "$select": "tipo, count(*) as registros, count(distinct id_contrato) as contratos",
+            "$where": f"id_contrato in({lista})", "$group": "tipo"}, timeout=120).json())
+        menciona = requests.get(URL_ADICIONES, params={
+            "$select": "count(distinct id_contrato) as contratos",
+            "$where": f"upper(descripcion) like '%ADICI%' AND id_contrato in({lista})"},
+            timeout=120).json()[0]["contratos"]
+        tipos_total.to_csv(RES / "E_tipos_novedad_total.csv", index=False, encoding="utf-8-sig")
+        tipos_muestra.to_csv(RES / "E_tipos_novedad_muestra.csv", index=False, encoding="utf-8-sig")
+        print("(E) Tipos de novedad en toda la base\n", tipos_total.to_string(index=False))
+        print("(E) Tipos de novedad en la muestra\n", tipos_muestra.to_string(index=False))
+        print(f"(E) Contratos de la muestra con una novedad que menciona 'adición': {menciona} de {len(muestra)}")
+    except Exception as e:                       # sin internet o servidor caído
+        print(f"(E) No se pudo consultar la API ({e}); se omite la verificación.")
