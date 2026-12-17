@@ -4,6 +4,17 @@
 # Microeconomía II · UNAL · 2026-II. Estructura inspirada en 01_subastas.py (kit semana 14 del
 # profesor): firmas simuladas, dos reglas de adjudicación, comparación del costo para el Estado.
 #
+# CAMBIOS Y AGREGADOS FRENTE AL KIT (semana14_mecanismos/01_subastas.py):
+#   - Se conserva del kit: semilla fija, matriz simulaciones x firmas y el indicador de eficiencia
+#     (gana o no el de mejor tipo).
+#   - Cambiado: subasta INVERSA (el Estado compra y gana el menor precio) en vez de subasta de venta.
+#   - Cambiado: costos U[kB, B] con piso k calibrado en el script 02 (el kit usa valores U[0, 100]).
+#   - Agregado: segunda caracteristica privada, la probabilidad de adicion p_i, con tamano A;
+#     P_MAX, A y n se calibran con los datos de SECOP II (ver anexo/anexo_2.py).
+#   - Agregado: regla de puntuacion s_i = b_i (1 + alpha p_i), busqueda de alpha* y costo total para el Estado.
+#   - Cambiado: el precio de reserva del kit es aqui el presupuesto B (nadie gana por encima de B).
+#   - No se usan del kit: maldicion del ganador ni subastas aguas abajo.
+#
 # MODELO (supuestos explícitos; parámetros calibrados con los datos de SECOP II)
 #   - Presupuesto B = 100 (normalización). n = 3 firmas (mediana de oferentes por proceso, script 01).
 #   - Costo privado c_i ~ U[kB, B], con k = 0,50 (piso calibrado en el script 02 sin los procesos
