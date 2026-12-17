@@ -4,11 +4,15 @@
 # Microeconomía II · UNAL · 2026-II. Estructura inspirada en 01_subastas.py (kit semana 14 del
 # profesor): firmas simuladas, dos reglas de adjudicación, comparación del costo para el Estado.
 #
-# MODELO (supuestos explícitos)
-#   - Presupuesto B = 100. n = 5 firmas (cifra cercana a la mediana de oferentes; se puede cambiar).
-#   - Costo privado c_i ~ U[kB, B], con k = 0,50 (piso calibrado en el script 02 sin los procesos adjudicados al presupuesto).
-#   - Riesgo privado p_i ~ U[0, 0,6]: probabilidad de que, una vez gana, le aprueben una adición A.
-#   - A = 20 % de B (tamaño de la adición; se hace sensibilidad con 10 % y 30 %).
+# MODELO (supuestos explícitos; parámetros calibrados con los datos de SECOP II)
+#   - Presupuesto B = 100 (normalización). n = 3 firmas (mediana de oferentes por proceso, script 01).
+#   - Costo privado c_i ~ U[kB, B], con k = 0,50 (piso calibrado en el script 02 sin los procesos
+#     adjudicados al presupuesto).
+#   - Riesgo privado p_i ~ U[0, 0,145]: probabilidad de que, una vez gana, le aprueben una adición A.
+#     El límite 0,145 se escoge para que el ganador reciba una adición el 7,6 % de las veces, como en
+#     los datos (623 de 8.237 contratos con "Adición en el valor").
+#   - A = 35 % de B: mediana de la adición frente al presupuesto (36 %) en los contratos con adición.
+#     Sensibilidad con A = 20 y 50 % (rango intercuartílico).
 #   - Puja descendente abierta (equivale a segundo precio). Si gana con precio b, la firma espera
 #         pi_i = b - c_i + p_i A
 #     y se retira cuando pi_i = 0, es decir en  b_i* = c_i - p_i A  (puja más bajo si espera adiciones).
@@ -32,11 +36,14 @@ pd.set_option("display.width", 160)
 
 SEMILLA = 20261216                     # misma semilla = mismas cifras en cualquier computador
 SIMULACIONES = 200_000
-N_FIRMAS = 5
+N_FIRMAS = 3                           # mediana de oferentes por proceso (script 01)
 B = 100.0
 K = 0.50                               # piso de costos: k calibrado en el script 02 sin los procesos
                                        # adjudicados al presupuesto (los que sí reflejan competencia)
-P_MAX = 0.6
+P_MAX = 0.145                          # calibrado: el ganador pide adición el 7,6 % de las veces,
+                                       # como en los datos (623 de 8.237 contratos)
+A_BASE = 35                            # mediana de la adición frente al presupuesto (36 %)
+
 ALPHAS = np.round(np.arange(0, 3.01, 0.05), 2)
 
 
@@ -77,10 +84,10 @@ def subasta(c: np.ndarray, p: np.ndarray, A: float, alpha: float) -> dict:
             "gana el de menor costo (%)": 100 * (g == np.argmin(c, axis=1)).mean()}
 
 
-# %% Simulación principal (A = 20)
+# %% Simulación principal (A = 35)
 rng = np.random.default_rng(SEMILLA)
 c, p = sortear(rng)
-tabla = pd.DataFrame([subasta(c, p, A=20, alpha=a) for a in ALPHAS])
+tabla = pd.DataFrame([subasta(c, p, A=A_BASE, alpha=a) for a in ALPHAS])
 tabla.round(3).to_csv(RES / "03_simulacion_alpha.csv", index=False)
 fila_opt = tabla.loc[tabla["costo total"].idxmin()]
 base = tabla.iloc[0]
@@ -89,11 +96,11 @@ print(f"\nalpha* = {fila_opt['alpha']:.2f}: costo total {fila_opt['costo total']
       f"vs {base['costo total']:.2f} con la regla actual "
       f"(ahorro {100 * (1 - fila_opt['costo total'] / base['costo total']):.1f} %)")
 print("Intuición: el puntaje ideal es b + p A = b (1 + p A / b), así que alpha* ≈ A / precio "
-      f"= {20 / base['precio']:.2f}")
+      f"= {A_BASE / base['precio']:.2f}")
 
 # %% Sensibilidad al tamaño de la adición A
 sens = []
-for A in (10, 20, 30):
+for A in (20, 35, 50):
     t = pd.DataFrame([subasta(c, p, A=A, alpha=a) for a in ALPHAS])
     t["A"] = A
     sens.append(t)
@@ -120,9 +127,9 @@ ax0b.set_ylabel("Adición esperada")
 h1, l1 = ax[0].get_legend_handles_labels()
 h2, l2 = ax0b.get_legend_handles_labels()
 ax[0].legend(h1[:2] + h2, l1[:2] + l2, frameon=False, fontsize=7, loc="upper left")
-ax[0].set_title("(a) Costo para el Estado según α (A = 20)", fontsize=9)
+ax[0].set_title(f"(a) Costo para el Estado según α (A = {A_BASE})", fontsize=9)
 
-for A, col in zip((10, 20, 30), (GRIS, AZUL, OCRE)):
+for A, col in zip((20, 35, 50), (GRIS, AZUL, OCRE)):
     t = sens[sens["A"] == A]
     ax[1].plot(t["alpha"], t["costo total"] - t["costo total"].iloc[0], color=col, lw=2, label=f"A = {A}")
 ax[1].axhline(0, color="#999999", lw=0.6)
