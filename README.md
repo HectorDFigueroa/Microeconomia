@@ -1,6 +1,6 @@
 # Subasta de puntuación para la contratación pública (SECOP II)
 
-**Proyecto final · Microeconomía II (2026-II) · Universidad Nacional de Colombia · Grupo G-5 · M1 Diseño de mecanismos**
+**Proyecto final · Microeconomía II (2026-II) · Universidad Nacional de Colombia · Grupo G-6 · M1 Diseño de mecanismos**
 
 Angel Gutierrez · Hector Daniel Figueroa Parra · Juan Miguel Jaramillo Garcia
 
