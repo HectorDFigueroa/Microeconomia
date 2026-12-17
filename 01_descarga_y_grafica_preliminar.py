@@ -5,6 +5,16 @@
 # Microeconomía II · UNAL · 2026-II. Adaptado del kit del profesor (semana14 mecanismos /
 # 03 secop subasta inversa.py); funciona solo, sin el repositorio del curso.
 #
+# CAMBIOS Y AGREGADOS FRENTE AL KIT (semana14_mecanismos/03_secop_subasta_inversa.py):
+#   - Se conserva del kit: la API SODA de p6dx-8zbt, el filtro por modalidad, los campos y la limpieza
+#     (presupuesto > $1 millon, descuento entre 0 y 90 %).
+#   - Agregado: filtro a Bogota, estado "Adjudicado" y periodo ene-2023 a sep-2026.
+#   - Cambiado: descarga completa con paginacion, reintentos y lotes guardados (el kit traia hasta 20.000 filas).
+#   - Agregado: cruce con Contratos Electronicos (jbjy-vk9h) y Adiciones (cb9c-h8sn): prorrogas y adiciones.
+#   - Cambiado: la unidad de analisis es el contrato y los oferentes se recortan en 6+ (el kit usa 8+).
+#   - Cambiado: la grafica compara el descuento con la teoria (n-1)/(n+1) y agrega la prorroga por oferentes;
+#     se quita la regresion de log(precio) del kit (las regresiones van en el script 02).
+#
 # Dos bases abiertas de SECOP II (datos.gov.co, licencia CC BY-SA 4.0):
 #   1. Procesos de Contratación   p6dx-8zbt  -> precio_base, valor adjudicado, número de oferentes
 #   2. Contratos Electrónicos     jbjy-vk9h  -> id_contrato, valor_del_contrato, dias_adicionados
