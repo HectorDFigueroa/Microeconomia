@@ -32,6 +32,8 @@ python 03_simulacion_subasta_puntuacion.py
 | `anexo/anexo_1.py` | Gráfica del descuento teórico d(n) para varios k (Anexo A) | `anexo/figuras/04_anexo_descuento_teorico.png` |
 | `anexo/anexo_2.py` | Calibración, calidad de los datos, robustez y verificación de adiciones en la API de SECOP (Anexos B a E; el paso E requiere internet) | `anexo/resultados/*.csv` |
 
+**Base del código.** Partimos de los kits del repositorio del curso ([hhernandezl-eco/Microeconomia_II](https://github.com/hhernandezl-eco/Microeconomia_II)): el script 01 parte de `semana14_mecanismos/03_secop_subasta_inversa.py` y el 03 de `semana14_mecanismos/01_subastas.py`. Lo que cambiamos o agregamos frente al kit está comentado al inicio de cada script. El script 02 y los scripts de `anexo/` son nuevos.
+
 ## Datos
 
 Datos abiertos de Colombia Compra Eficiente en [datos.gov.co](https://www.datos.gov.co) (licencia CC BY-SA 4.0):
