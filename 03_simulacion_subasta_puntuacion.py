@@ -40,7 +40,7 @@ N_FIRMAS = 3                           # mediana de oferentes por proceso (scrip
 B = 100.0
 K = 0.50                               # piso de costos: k calibrado en el script 02 sin los procesos
                                        # adjudicados al presupuesto (los que sí reflejan competencia)
-P_MAX = 0.145                          # calibrado: el ganador pide adición el 7,6 % de las veces,
+P_MAX = 0.546                          # calibrado: el ganador pide adición el 7,6 % de las veces,
                                        # como en los datos (623 de 8.237 contratos)
 A_BASE = 35                            # mediana de la adición frente al presupuesto (36 %)
 
